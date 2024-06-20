@@ -1,29 +1,48 @@
-# README #
+# About this
+A prototype of CLI control to [CENTECH ReTRYHUB](https://www.century.co.jp/products/ct-usb4hubv2.html).
 
-This README would normally document whatever steps are necessary to get your application up and running.
+# Precondition/Dependencies
+- Common
+  - C++11 or newer
+  - make
+  - libusb-1.0 development package
+- Ubuntu22.04 dependent packages
+  - build-essential
+  - make
+  - libusb-dev
+- MacOS dependent packages
+  - (TBD)
+- Windows Msys dependent packages
+  - (TBD)
 
-### What is this repository for? ###
+## Install dependencies
+### Ubuntu 22.04
+```
+$ sudo apt install make build-essential libusb-dev
+```
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+### MacOS
+(TBD)
 
-### How do I get set up? ###
+### Windows MSYS2
+(TBD)
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+# How to build
+- Ubuntu 22.04 x86_64
+  1. Confirm dependencies
+  1. Just do make.
+- MacOS
+  1. (TBD)
+- Windows MSYS2
+  1. (TBD)
 
-### Contribution guidelines ###
+# Tested environment
+- Ubuntu 22.04 x86_64 + CT-USB4HUB
 
-* Writing tests
-* Code review
-* Other guidelines
-
-### Who do I talk to? ###
-
-* Repo owner or admin
-* Other community or team contact
+# ToDo
+- Confirm newer HW CT-4HUBV2
+- multi ReTRYHUB behavior
+- Confirm multi ReTRYHUB behavior
+- Confirm windows environment (MinGW)
+- Confirm MacOS environment
+  - should be use CMAKE?

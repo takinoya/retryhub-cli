@@ -37,6 +37,7 @@ Thumbs.db
 
 # Applications
 *.app
+*.elf
 *.exe
 *.war
 
