@@ -210,9 +210,9 @@ class ReTRYHUB {
                         if (this->verbose_mode) {
                             std::cout << "# [Verb:" << __func__ << "] >>> Apply dummy iSerial." << std::endl;
                         }
-                        hub_entry.iSerial_text =  "<<None:";
-                        hub_entry.iSerial_text += i;
-                        hub_entry.iSerial_text += ">>";
+                        hub_entry.iSerial_text =  "__USB5744_index_";
+                        hub_entry.iSerial_text += std::to_string(i);
+                        hub_entry.iSerial_text += "__";
                 }
                 // Entry
                 this->hub_vect.push_back(hub_entry);
