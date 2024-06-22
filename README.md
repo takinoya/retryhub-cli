@@ -15,11 +15,9 @@ This supports Ubuntu22.04 and Windows10/11 environment.
 - Ubuntu22.04
 	- Just use official apt packages. No special environment required.
 - MacOS
-	- (To be supported)
-		- Build environment is assumed HOMEBREW.
+	- Build environment is HOMEBREW.
 - Windows10/11
-	-  Build environment is assumed MSYS2::MINGW64.
-		- UCRT64 is not worked unexpectedly.
+	-  Build environment is MSYS2::MINGW64.
 	
 
 ## Install dependencies
@@ -31,7 +29,9 @@ $ sudo apt install make build-essential libusb-1.0-0-dev
 Note: Ubuntu 20.04 might be same way.
 
 ### MacOS(HOMEBREW)
-(TBD)
+```
+$ brew install libusb
+```
 
 ### Windows(MSYS2::MINGW64)
 ```
@@ -60,7 +60,17 @@ $ sudo service udev restart
 ```
 
 ## MacOS(HOMEBREW)
-(TBD)
+1. Confirm dependencies
+2. Just do make with Makefile.homebrew
+```
+$ cd ${YOUR_WORKSPACE}
+$ git clone https://bitbucket.org/takinoya/retryhub-cli.git
+$ cd retryhub-cli
+$ make -f Makefile.homebrew
+```
+- Note:
+	- "retryhubcli" is the CLI application.
+	- "retryhubcli.dSYM" is the directory to debug information.
 
 ## Windows MSYS2
 Note:
@@ -133,5 +143,5 @@ All port were turned off this timing once.....
 ## ToDo
 - \[Done\] Test&Bug-fix to with multi ReTRYHUB behavior
 - \[Done\] Confirm windows environment (MSYS2::MINGW64)
-- \[ \] Confirm MacOS environment (HOMEBREW)
+- \[Done\] Confirm MacOS environment (HOMEBREW)
 - \[ \] Change classic Makefile to CMAKE.
