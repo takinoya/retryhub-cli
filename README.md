@@ -50,9 +50,14 @@ $ git clone https://bitbucket.org/takinoya/retryhub-cli.git
 $ cd retryhub-cli
 $ make
 ```
-- Note:
-	- "retryhubcli" is the CLI application.
-	- "retryhubcli.elf" is the application with debug information for GDB.
+	- Note:
+		- "retryhubcli" is the CLI application.
+		- "retryhubcli.elf" is the application with debug information for GDB.
+3. Install UDEV rules
+```
+$ sudo cp 99-ReTRYHUB.rules /etc/udev/rules.d/
+$ sudo service udev restart
+```
 
 ## MacOS(HOMEBREW)
 (TBD)
@@ -74,8 +79,8 @@ $ make -f Makefile.msys2
 	- "retryhubcli.debug.exe" is the application with debug information.
 
 # How to use
-## How to uer single ReTRYHUB
-You can use w/o options.
+## How to use single ReTRYHUB
+You can use without options.
 ### Turn on the port
 `retryhubcli on 1`
 
@@ -114,6 +119,9 @@ $ ./retryhubcli.exe -s __USB5744_index_5__ all-on
 ```
 # Appendix
 ## FAQ
+### Why do not use LIBPT2?
+Current LIBPT2(for linux annd MACOS) does not support multiple device.
+
 ### All port were turned off at 1st connect.
 This behavior is caused to ReTRYHUB hardware design.
 After cold boot, ReTRYHUB GPIO port direction was set to _INPUT_ .
