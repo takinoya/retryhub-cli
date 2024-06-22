@@ -35,6 +35,11 @@
 // PT2 SDK API Header file
 //#include "MchpUSBInterface.h"
 
+//! Note
+//!   This string set correctly only on _release_ branch.
+//!   Do not change on any development branch.
+#define VERSION_STRING "version x.y.z (non releasable version)"
+
 //! @fn
 //!
 int print_usage(int retcode)
@@ -57,17 +62,27 @@ int print_usage(int retcode)
     std::cout << "      You can confirm/determine <iSerial> using 'retryhubcli list' command." << std::endl;
     std::cout << "    -v" << std::endl;
     std::cout << "      Run with verbose(debug) message." << std::endl;
+    std::cout << "    -V, --version" << std::endl;
+    std::cout << "      Show version string and exit." << std::endl;
     std::cout << std::endl;
     return retcode;
+}
+
+int print_version()
+{
+    std::cout << VERSION_STRING << std::endl;
+    return 0;
 }
 
 struct argument_proparty_t {
     bool verbose;
     bool help_requested;
+    bool version_requested;
     std::string iSerial;
 } argProp = {
     .verbose = false,
     .help_requested = false,
+    .version_requested = false,
     .iSerial = "",
 };
 
@@ -91,6 +106,15 @@ void parse_args(std::vector<std::string>& args)
             args.erase(args.begin() + i);
             if (argProp.verbose) {
                 std::cout << "# [Verb:Args] Detect verbose option" << std::endl;
+                std::cout << "# [Verb:Args] Next arg : " << args[i] << std::endl;
+            }
+            continue;
+        }
+        if ((args[i] == "-V") || (args[i] == "--version")) {
+            argProp.version_requested = true;
+            args.erase(args.begin() + i);
+            if (argProp.verbose) {
+                std::cout << "# [Verb:Args] Detect version option" << std::endl;
                 std::cout << "# [Verb:Args] Next arg : " << args[i] << std::endl;
             }
             continue;
@@ -753,7 +777,8 @@ int main(int argc, char* argv[])
     std::vector<std::string> args(argv, argv + argc);
     parse_args(args);
     // Do subcommand which not required ReTRYHUB instance.
-    if ((args[1] == "help") || argProp.help_requested)    return print_usage(0);
+    if ((args[1] == "help") || argProp.help_requested) return print_usage(0);
+    if ((args[1] == "version") || argProp.version_requested) return print_version();
 
     // Create & connect hub instance
     ReTRYHUB hub;
