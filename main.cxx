@@ -38,7 +38,7 @@
 //! Note
 //!   This string set correctly only on _release_ branch.
 //!   Do not change on any development branch.
-#define VERSION_STRING "version x.y.z (non releasable version)"
+#define VERSION_STRING "version 0.1.0"
 
 //! @fn
 //!
