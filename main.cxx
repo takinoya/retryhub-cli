@@ -273,7 +273,10 @@ class ReTRYHUB {
 
         int ret = -1;
 
-        if (iSerial_text == "") {
+        if (this->hub_vect.size() == 0) {
+        	std::cout << "# [Warn] ReTRYHUB is not found in connection list." << std::endl;
+        }
+        else if (iSerial_text == "") {
             std::cout << "# -s <iSerial> not specified. Use 1st HUB" << std::endl;
             if (this->verbose_mode) {
                 std::cout << "# [Verb:" << __func__ << "] >>> Confirm hub_vect[0] before libusb_open() :" << std::endl;
@@ -324,6 +327,7 @@ class ReTRYHUB {
             std::cout << "# [Verb:" << __func__ << "] doing." << std::endl;
         }
         if (this->connected) {
+            libusb_close(this->devHdl_p);
             libusb_free_device_list(this->devs, 1);
             libusb_exit(NULL);
             this->connected = false;
@@ -692,7 +696,7 @@ int do_on_subcommand(ReTRYHUB &hub, std::vector<std::string>& args)
 
     if (args.size() < 3) {
         std::cout << "!?!? Too few arguments !?!?" << std::endl;
-        print_usage(EINVAL);
+        return print_usage(EINVAL);
     }
     try {
         port_num = std::stoi(args[2]);
@@ -702,6 +706,10 @@ int do_on_subcommand(ReTRYHUB &hub, std::vector<std::string>& args)
         return print_usage(EINVAL);
     }
     catch (const std::out_of_range& e) {
+        std::cout << "!?!? port_num : out_of_range !?!?" << std::endl;
+        return print_usage(EINVAL);
+    }
+    if ((port_num < 1) || (4 < port_num)) {
         std::cout << "!?!? port_num : out_of_range !?!?" << std::endl;
         return print_usage(EINVAL);
     }
@@ -723,7 +731,7 @@ int do_off_subcommand(ReTRYHUB &hub, std::vector<std::string>& args)
 
     if (args.size() < 3) {
         std::cout << "!?!? Too few arguments !?!?" << std::endl;
-        print_usage(EINVAL);
+        return print_usage(EINVAL);
     }
     try {
         port_num = std::stoi(args[2]);
@@ -733,6 +741,10 @@ int do_off_subcommand(ReTRYHUB &hub, std::vector<std::string>& args)
         return print_usage(EINVAL);
     }
     catch (const std::out_of_range& e) {
+        std::cout << "!?!? port_num : out_of_range in convert !?!?" << std::endl;
+        return print_usage(EINVAL);
+    }
+    if ((port_num < 1) || (4 < port_num)) {
         std::cout << "!?!? port_num : out_of_range !?!?" << std::endl;
         return print_usage(EINVAL);
     }
