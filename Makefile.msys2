@@ -1,0 +1,14 @@
+all:	retryhubcli
+
+retryhubcli:	retryhubcli.elf
+	strip -g -o $@ $<
+
+retryhubcli.elf:	main.cxx /mingw64/lib/libusb-1.0.a
+	g++ -Libusb-1.0 -o $@ -g $^
+
+.PHONY:	clean
+
+clean:
+	rm -f retryhubcli
+	rm -f retryhubcli.elf
+	rm -f *.o
