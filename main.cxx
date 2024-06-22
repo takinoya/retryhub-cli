@@ -47,11 +47,13 @@ int print_usage(int retcode)
     std::cout << "    retryhubcli [Options] off <port_number> : Turn off required port (1..4)." << std::endl;
     std::cout << "    retryhubcli [Options] all-on  : Turn on all port" << std::endl;
     std::cout << "    retryhubcli [Options] all-off : Turn off all port" << std::endl;
-    std::cout << "    retryhubcli help : Show this message." << std::endl;
+    std::cout << "    retryhubcli help : Show help message." << std::endl;
     std::cout << "  " << std::endl;
     std::cout << "  Options:" << std::endl;
-    std::cout << "    -s <iSerial>" << std::endl;
-    std::cout << "      Set target HUB's iSerial when multiple ReTRYHUB are available on Linux/BSD." << std::endl;
+    std::cout << "    -h, --help" << std::endl;
+    std::cout << "      Show help message and exit." << std::endl;
+    std::cout << "    -s <iSerial>, --iSerial <iSerial>" << std::endl;
+    std::cout << "      Set target HUB's iSerial when multiple ReTRYHUB are available on system." << std::endl;
     std::cout << "      You can confirm/determine <iSerial> using 'retryhubcli list' command." << std::endl;
     std::cout << "    -v" << std::endl;
     std::cout << "      Run with verbose(debug) message." << std::endl;
@@ -61,9 +63,11 @@ int print_usage(int retcode)
 
 struct argument_proparty_t {
     bool verbose;
+    bool help_requested;
     std::string iSerial;
 } argProp = {
     .verbose = false,
+    .help_requested = false,
     .iSerial = "",
 };
 
@@ -73,6 +77,15 @@ void parse_args(std::vector<std::string>& args)
 {
     int i = 1;
     while (i < (int)args.size() ) {
+        if ((args[i] == "-h") || (args[i] == "--help")) {
+            argProp.help_requested = true;
+            args.erase(args.begin() + i);
+            if (argProp.verbose) {
+                std::cout << "# [Verb:Args] Detect help option" << std::endl;
+                std::cout << "# [Verb:Args] Next arg : " << args[i] << std::endl;
+            }
+            continue;
+        }
         if (args[i] == "-v") {
             argProp.verbose = true;
             args.erase(args.begin() + i);
@@ -82,7 +95,7 @@ void parse_args(std::vector<std::string>& args)
             }
             continue;
         }
-        if (args[i] == "-s") {
+        if ((args[i] == "-s") || (args[i] == "--iSerial")) {
             argProp.iSerial = args[i+1];
             // !?!?Bug: following line was not worked unexpectedly !?!?
             //args.erase(args.begin() + i, args.begin() + (i + 1));
@@ -740,7 +753,7 @@ int main(int argc, char* argv[])
     std::vector<std::string> args(argv, argv + argc);
     parse_args(args);
     // Do subcommand which not required ReTRYHUB instance.
-    if (args[1] == "help")    return print_usage(0);
+    if ((args[1] == "help") || argProp.help_requested)    return print_usage(0);
 
     // Create & connect hub instance
     ReTRYHUB hub;
