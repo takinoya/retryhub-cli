@@ -1,9 +1,9 @@
 all:	retryhubcli
 
-retryhubcli:	retryhubcli.elf
+retryhubcli.exe:	retryhubcli.debug.exe
 	strip -g -o $@ $<
 
-retryhubcli.elf:	main.cxx /mingw64/lib/libusb-1.0.a
+retryhubcli.debug.exe:	main.cxx /mingw64/lib/libusb-1.0.a
 	g++ -Libusb-1.0 -o $@ -g $^
 
 .PHONY:	clean
