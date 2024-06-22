@@ -1,48 +1,129 @@
 # About this
+## Overview
 A prototype of CLI control to [CENTECH ReTRYHUB](https://www.century.co.jp/products/ct-usb4hubv2.html).
+This supports Ubuntu22.04 and Windows10/11 environment.
+
+## Tested environment
+- Ubuntu 22.04 x86_64 + CT-USB4HUB
+- Windows10Pro + CT-USB4HUB
 
 # Precondition/Dependencies
 - Common
-  - C++11 or newer
-  - make
-  - libusb-1.0 development package
-- Ubuntu22.04 dependent packages
-  - build-essential
-  - make
-  - libusb-dev
-- MacOS dependent packages
-  - (TBD)
-- Windows Msys dependent packages
-  - (TBD)
+	- C++11 or newer compile environment
+	- make
+	- libusb-1.0-0-dev equivalent development package
+- Ubuntu22.04
+	- Just use official apt packages. No special environment required.
+- MacOS
+	- (To be supported)
+		- Build environment is assumed HOMEBREW.
+- Windows10/11
+	-  Build environment is assumed MSYS2::MINGW64.
+		- UCRT64 is not worked unexpectedly.
+	
 
 ## Install dependencies
-### Ubuntu 22.04
+### Ubuntu22.04
 ```
-$ sudo apt install make build-essential libusb-dev
+$ sudo apt install make build-essential libusb-1.0-0-dev
 ```
 
-### MacOS
+Note: Ubuntu 20.04 might be same way.
+
+### MacOS(HOMEBREW)
 (TBD)
 
-### Windows MSYS2
-(TBD)
+### Windows(MSYS2::MINGW64)
+```
+$ pacman -Ss make mingw-w64-x86_64-gcc mingw-w64-x86_64-libusb make
+```
 
 # How to build
-- Ubuntu 22.04 x86_64
-  1. Confirm dependencies
-  1. Just do make.
-- MacOS
-  1. (TBD)
-- Windows MSYS2
-  1. (TBD)
+## Ubuntu22.04 x86_64
+Note: Ubuntu20.04 might be same way.
 
-# Tested environment
-- Ubuntu 22.04 x86_64 + CT-USB4HUB
+1. Confirm dependencies
+2. Just do make.
+```
+$ cd ${YOUR_WORKSPACE}
+$ git clone https://bitbucket.org/takinoya/retryhub-cli.git
+$ cd retryhub-cli
+$ make
+```
+- Note:
+	- "retryhubcli" is the CLI application.
+	- "retryhubcli.elf" is the application with debug information for GDB.
 
-# ToDo
-- Confirm newer HW CT-4HUBV2
-- multi ReTRYHUB behavior
-- Confirm multi ReTRYHUB behavior
-- Confirm windows environment (MinGW)
-- Confirm MacOS environment
-  - should be use CMAKE?
+## MacOS(HOMEBREW)
+(TBD)
+
+## Windows MSYS2
+Note:
+Windows MSYS2 pre-built binary will be stored on [the bitbucket Download page](https://bitbucket.org/takinoya/retryhub-cli/downloads/) .
+
+1. Confirm dependencies
+2. Just do make with Makefile.msys2
+```
+$ cd ${YOUR_WORKSPACE}
+$ git clone https://bitbucket.org/takinoya/retryhub-cli.git
+$ cd retryhub-cli
+$ make -f Makefile.msys2
+```
+- Note:
+	- "retryhubcli.exe" is the CLI application.
+	- "retryhubcli.debug.exe" is the application with debug information.
+
+# How to use
+## How to uer single ReTRYHUB
+You can use w/o options.
+### Turn on the port
+`retryhubcli on 1`
+
+### Turn off the port
+`retryhubcli off 1`
+
+### Turn on all port by 1 command
+`retryhubcli all-on`
+
+### Turn off all port by 1 command
+`retryhubcli all-off`
+
+## How to use multiple ReTRYHUB
+1. Determine iSerial text with `retryhubcli list` command.
+```
+$ ./retryhubcli.exe list
+# [Warn:get_iSerial_text] iSerialNumber is not set in this HCE. Try to use parent's one.
+# [Warn:get_iSerial_text] Fail to parent's libusb_open().
+# [Warn:init_instance] Could not fix up iSerial. Try to use dummy ID.
+# [Warn:get_iSerial_text] iSerialNumber is not set in this HCE. Try to use parent's one.
+# [Warn:get_iSerial_text] Fail to parent's libusb_open().
+# [Warn:init_instance] Could not fix up iSerial. Try to use dummy ID.
+[0] iSerial=__USB5744_index_3__
+[1] iSerial=__USB5744_index_5__
+```
+2. Do operation with `-s <iSerial>` option. Here, "_USB5744_index_5_" is required iSerial text.
+```
+$ ./retryhubcli.exe -s __USB5744_index_5__ all-on
+# [Warn:get_iSerial_text] iSerialNumber is not set in this HCE. Try to use parent's one.
+# [Warn:get_iSerial_text] Fail to parent's libusb_open().
+# [Warn:init_instance] Could not fix up iSerial. Try to use dummy ID.
+# [Warn:get_iSerial_text] iSerialNumber is not set in this HCE. Try to use parent's one.
+# [Warn:get_iSerial_text] Fail to parent's libusb_open().
+# [Warn:init_instance] Could not fix up iSerial. Try to use dummy ID.
+# iSerial matched : __USB5744_index_5__
+```
+# Appendix
+## FAQ
+### All port were turned off at 1st connect.
+This behavior is caused to ReTRYHUB hardware design.
+After cold boot, ReTRYHUB GPIO port direction was set to _INPUT_ .
+The ports were turned on via pull-up registers.
+When initialising to conrol, GPIO port direction was set to _OUTPUT_ .
+All port were turned off this timing once.....
+
+
+## ToDo
+- \[Done\] Test&Bug-fix to with multi ReTRYHUB behavior
+- \[Done\] Confirm windows environment (MSYS2::MINGW64)
+- \[ \] Confirm MacOS environment (HOMEBREW)
+- \[ \] Change classic Makefile to CMAKE.
