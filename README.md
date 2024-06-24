@@ -1,11 +1,12 @@
 # About this
 ## Overview
 A prototype of CLI control to [CENTECH ReTRYHUB](https://www.century.co.jp/products/ct-usb4hubv2.html).
-This supports Ubuntu22.04 and Windows10/11 environment.
+This supports Ubuntu20.04/22.04, MacOS(Sonoma 14.5) and Windows10/11 environment.
 
 ## Tested environment
 - Ubuntu 22.04 x86_64 + CT-USB4HUB
 - Windows10Pro + CT-USB4HUB
+- M2 Macbook air + CT-USB4HUB
 
 # Precondition/Dependencies
 - Common
@@ -21,7 +22,7 @@ This supports Ubuntu22.04 and Windows10/11 environment.
 	
 
 ## Install dependencies
-### Ubuntu22.04
+### Ubuntu20.04/22.04
 ```
 $ sudo apt install make build-essential libusb-1.0-0-dev
 ```
@@ -39,7 +40,7 @@ $ pacman -Ss make mingw-w64-x86_64-gcc mingw-w64-x86_64-libusb make
 ```
 
 # How to build
-## Ubuntu22.04 x86_64
+## Ubuntu20.04/22.04 x86_64
 Note: Ubuntu20.04 might be same way.
 
 1. Confirm dependencies
@@ -61,12 +62,12 @@ $ sudo service udev restart
 
 ## MacOS(HOMEBREW)
 1. Confirm dependencies
-2. Just do make with Makefile.homebrew
+2. Just do make
 ```
 $ cd ${YOUR_WORKSPACE}
 $ git clone https://bitbucket.org/takinoya/retryhub-cli.git
 $ cd retryhub-cli
-$ make -f Makefile.homebrew
+$ make
 ```
 - Note:
 	- "retryhubcli" is the CLI application.
@@ -77,12 +78,12 @@ Note:
 Windows MSYS2 pre-built binary will be stored on [the bitbucket Download page](https://bitbucket.org/takinoya/retryhub-cli/downloads/) .
 
 1. Confirm dependencies
-2. Just do make with Makefile.msys2
+2. Just do make
 ```
 $ cd ${YOUR_WORKSPACE}
 $ git clone https://bitbucket.org/takinoya/retryhub-cli.git
 $ cd retryhub-cli
-$ make -f Makefile.msys2
+$ make
 ```
 - Note:
 	- "retryhubcli.exe" is the CLI application.
