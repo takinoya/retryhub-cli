@@ -1,4 +1,7 @@
 # History memo of release tag
+## version 0.1.2
+- Add debian package for Ubuntu
+
 ## version 0.1.1
 - Add MacOS(HOMEBREW) build
 	- Tested on MacOS (M2 macbook air)

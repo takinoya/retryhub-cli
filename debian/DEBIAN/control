@@ -1,5 +1,5 @@
 Package: retryhubcli
-Version: 0.1.x
+Version: 0.1.2
 Architecture: amd64
 Maintainer: Sakae OTAKI <niagara.ta.ki.no@gmail.com>
 Depends: libusb-1.0-0 (>= 1.0), libstdc++6 (>= 9)
