@@ -18,7 +18,7 @@ deb:	retryhubcli
 	fakeroot dpkg-deb --build debian .
 
 else
-ifeq ($(findstring MINGW64_NT-,$(UNAME_OS),MINGW64_NT-))
+ifeq ($(findstring MINGW64_NT-,$(UNAME_OS)),MINGW64_NT-)
 #
 # Windows MSYS::MINGW64
 #
