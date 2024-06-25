@@ -14,7 +14,8 @@ This supports Ubuntu20.04/22.04, MacOS(Sonoma 14.5) and Windows10/11 environment
 	- make
 	- libusb-1.0-0-dev equivalent development package
 - Ubuntu22.04
-	- Just use official apt packages. No special environment required.
+	- Just use official apt packages. No special build environment required.
+	- fakeroot and dpkg-dev are required deb package built.
 - MacOS
 	- Build environment is HOMEBREW.
 - Windows10/11
@@ -24,7 +25,7 @@ This supports Ubuntu20.04/22.04, MacOS(Sonoma 14.5) and Windows10/11 environment
 ## Install dependencies
 ### Ubuntu20.04/22.04
 ```
-$ sudo apt install make build-essential libusb-1.0-0-dev
+$ sudo apt install make build-essential libusb-1.0-0-dev fakeroot dpkg-dev
 ```
 
 Note: Ubuntu 20.04 might be same way.
@@ -49,15 +50,15 @@ Note: Ubuntu20.04 might be same way.
 $ cd ${YOUR_WORKSPACE}
 $ git clone https://bitbucket.org/takinoya/retryhub-cli.git
 $ cd retryhub-cli
-$ make
+$ make dev
 ```
 	- Note:
 		- "retryhubcli" is the CLI application.
 		- "retryhubcli.elf" is the application with debug information for GDB.
-3. Install UDEV rules
+		- "retryhubcli_*.deb" is the debian package.
+3. Install built deb package
 ```
-$ sudo cp 99-ReTRYHUB.rules /etc/udev/rules.d/
-$ sudo service udev restart
+$ sudo apt install ./retruhubcli_*.deb
 ```
 
 ## MacOS(HOMEBREW)

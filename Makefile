@@ -12,6 +12,11 @@ retryhubcli:	retryhubcli.elf
 retryhubcli.elf:	main.cxx /usr/lib/x86_64-linux-gnu/libusb-1.0.so
 	g++ -o $@ -g $^
 
+deb:	retryhubcli
+	install -d ./debian/usr/bin
+	install -m 0755 ./retryhubcli ./debian/usr/bin/
+	fakeroot dpkg-deb --build debian .
+
 else ifeq ($(filter MINGW64_NT-,$(UNAME_OS),MINGW64_NT-))
 #
 # Windows MSYS::MINGW64
@@ -44,6 +49,6 @@ endif
 
 .PHONY:	clean
 clean:
-	rm -f retryhubcli retryhubcli.elf retryhubcli.debug.exe retryhubcli.exe 
-	rm -rf retryhubcli.dSYM$(DEBUG_IMAGES)
-
+	rm -f retryhubcli retryhubcli.elf retryhubcli.debug.exe retryhubcli.exe
+	rm -rf retryhubcli_*.deb ./debian/usr
+	rm -rf retryhubcli.dSYM
