@@ -18,6 +18,8 @@ dist/
 
 # Package files
 *.jar
+*.deb
+*.rpm
 
 # Maven
 target/

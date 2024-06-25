@@ -1,0 +1,13 @@
+Package: retryhubcli
+Version: 0.1.x
+Architecture: amd64
+Maintainer: Sakae OTAKI <niagara.ta.ki.no@gmail.com>
+Depends: libusb-1.0-0 (>= 1.0), libstdc++6 (>= 9)
+Section: utils
+Priority: optional
+Homepage: https://bitbucket.org/takinoya/retryhub-cli/
+Description: A CLI controller for ReTRY HUB
+ A prototype of CLI control to CENTECH ReTRY HUB(CT-USB4HUB).
+ The hub has 4x SW switch-able port.
+ This CLI provides on/off control to the ports for test engineers
+ who want to make USB relative function test automation.
