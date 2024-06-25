@@ -17,7 +17,8 @@ deb:	retryhubcli
 	install -m 0755 ./retryhubcli ./debian/usr/bin/
 	fakeroot dpkg-deb --build debian .
 
-else ifeq ($(filter MINGW64_NT-,$(UNAME_OS),MINGW64_NT-))
+else
+ifeq ($(findstring MINGW64_NT-,$(UNAME_OS),MINGW64_NT-))
 #
 # Windows MSYS::MINGW64
 #
@@ -29,7 +30,8 @@ retryhubcli.exe:	retryhubcli.debug.exe
 retryhubcli.debug.exe:	main.cxx /mingw64/lib/libusb-1.0.a
 	g++ -static -o $@ -g $^
 
-else ifeq ($(UNAME_OS),Darwin)
+else
+ifeq ($(UNAME_OS),Darwin)
 #
 # MacOS(Darwin) Xcode + HOMEBREW
 #
@@ -43,8 +45,10 @@ else
 # Unsupported build environment
 #
 all:
-	$(error Unknown build environment)
+	$(error Unknown build environment $(UNAME_OS))
 
+endif
+endif
 endif
 
 .PHONY:	clean
